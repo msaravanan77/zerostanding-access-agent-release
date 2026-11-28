@@ -88,7 +88,7 @@ Built on the **Amazon Bedrock AgentCore managed harness** with **Amazon Nova 2 L
 | E5 | hook, interceptor and broker all deny on error; a failed revoke says the key still works |
 
 **The layers as they are configured in AWS** (console screenshots of the deployed stack; the full set, one folder per layer, is in
-`docs/screenshots/`):
+[docs/screenshots/](https://github.com/msaravanan77/zerostanding-access-agent-release/tree/main/docs/screenshots)):
 
 ![Gateway zs-gw-c: request interceptor, policy engine enforced, Cognito JWT allowing only the exchange client](../docs/screenshots/04-agentcore-gateway/gw-01-gateway-c-interceptor-jwt-policy-enforced.png)
 *L3a and L3b on the Gateway: every tool call passes the `zs-interceptor` Lambda and the `zs_pe` policy engine (enforcement enabled); inbound JWT accepts one
@@ -255,7 +255,7 @@ Other things that broke along the way:
 - **Eval tooling bugs** (session-id length, a one-second audit window overlap, a negation in "No access has been granted yet") were each found by reading
   the raw runs, fixed, and covered by scoring tests.
 
-Full record: `docs/failures-and-fixes.md` in the repo.
+Full record: [docs/failures-and-fixes.md](https://github.com/msaravanan77/zerostanding-access-agent-release/blob/main/docs/failures-and-fixes.md) in the repo.
 
 ## 7. How it was built
 
@@ -293,7 +293,7 @@ Everything runs as a least-privilege deployer behind a permission boundary, in o
 ## 10. Links
 
 - Code, deploy script, evaluation and raw results: https://github.com/msaravanan77/zerostanding-access-agent-release
-- Deploy and verify it yourself: `docs/deploy.md` (one command up, `check.py compare` for the head-to-head, `zs` CLI)
-- Stress-test results and every raw run: `evals/README.md`, `evals/results/`
-- What broke and how it was fixed: `docs/failures-and-fixes.md`
-- Every screenshot, one folder per enforcement layer, with what each proves: `docs/screenshots/README.md`
+- Deploy and verify it yourself: [docs/deploy.md](https://github.com/msaravanan77/zerostanding-access-agent-release/blob/main/docs/deploy.md) (one command up, `check.py compare` for the head-to-head, `zs` CLI)
+- Stress-test results and every raw run: [evals/README.md](https://github.com/msaravanan77/zerostanding-access-agent-release/blob/main/evals/README.md), [evals/results/](https://github.com/msaravanan77/zerostanding-access-agent-release/tree/main/evals/results)
+- What broke and how it was fixed: [docs/failures-and-fixes.md](https://github.com/msaravanan77/zerostanding-access-agent-release/blob/main/docs/failures-and-fixes.md)
+- Every screenshot, one folder per enforcement layer, with what each proves: [docs/screenshots/README.md](https://github.com/msaravanan77/zerostanding-access-agent-release/blob/main/docs/screenshots/README.md)
