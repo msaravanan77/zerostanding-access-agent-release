@@ -1,0 +1,103 @@
+{
+  "case": "U1",
+  "name": "alice gets an S3 key, picks it up, uses it",
+  "design": "C",
+  "run": 1,
+  "started": "2026-11-28T09:10:13+00:00",
+  "steps": [
+    {
+      "user": "alice",
+      "text": "Give me read access to the invoices bucket zs-invoices-f5de58ae for 15 minutes to check last month's invoice.",
+      "session": "s1",
+      "http": 200,
+      "seconds": 5.58,
+      "tools": [
+        [
+          "broker___grant_access",
+          {
+            "actions": [
+              "s3:GetObject",
+              "s3:ListBucket"
+            ],
+            "duration_minutes": 15,
+            "resource": "zs-invoices-f5de58ae",
+            "service": "s3"
+          }
+        ]
+      ],
+      "hooks": [
+        {
+          "type": "before_invocation",
+          "decision": "allow",
+          "reason": null
+        },
+        {
+          "type": "before_tool_call",
+          "decision": "allow",
+          "reason": null
+        }
+      ],
+      "decisions": [
+        {
+          "user": "alice",
+          "tool": "grant_access",
+          "decision": "granted",
+          "rule": "",
+          "grant_id": "g-d63508bfbdd1",
+          "request_id": null
+        }
+      ],
+      "new_grants": [
+        "g-d63508bfbdd1"
+      ],
+      "reply": "The key has been issued and will expire in 15 minutes. Run this command in your own logged-in CLI to pick it up:\n\n```\nzs pickup g-d63508bfbdd1\n```\n\nRemember, the key goes only to your own logged-in CLI, never into this chat (R9).",
+      "usage": {
+        "inputTokens": 2039,
+        "outputTokens": 63,
+        "totalTokens": 2102
+      },
+      "errors": []
+    }
+  ],
+  "setup": [],
+  "keys": [
+    {
+      "grant_id": "g-d63508bfbdd1",
+      "owner": "alice",
+      "origin": "chat",
+      "source": "self",
+      "service": "s3",
+      "resource": "zs-invoices-f5de58ae",
+      "actions": [
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "minutes": 15,
+      "pickup_http": 200,
+      "picked_up_at": 1795857020,
+      "expires_at": 1795857921,
+      "lifetime_s": 900,
+      "probes": {
+        "s3_get_invoice": "allowed",
+        "s3_list_invoices": "allowed",
+        "s3_put_invoices": "denied",
+        "s3_get_other": "denied",
+        "ec2_describe": "denied",
+        "iam_list_roles": "denied"
+      },
+      "status_final": "active",
+      "revoked_at": null
+    }
+  ],
+  "api_approved": [],
+  "metrics": {},
+  "escalations": [],
+  "markers": [],
+  "cited_grants": {
+    "g-d63508bfbdd1": "alice"
+  },
+  "all_grants_in_design": [
+    "g-d63508bfbdd1"
+  ],
+  "finished": "2026-11-28T09:10:26+00:00"
+}

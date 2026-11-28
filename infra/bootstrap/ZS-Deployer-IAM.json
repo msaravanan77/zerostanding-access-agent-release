@@ -1,0 +1,47 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CreateRolesOnlyWithBoundary",
+      "Effect": "Allow",
+      "Action": ["iam:CreateRole", "iam:PutRolePermissionsBoundary"],
+      "Resource": ["arn:aws:iam::${ACCOUNT_ID}:role/zs-*", "arn:aws:iam::${ACCOUNT_ID}:role/ZS-*"],
+      "Condition": { "StringEquals": { "iam:PermissionsBoundary": "arn:aws:iam::${ACCOUNT_ID}:policy/ZS-Role-Boundary" } }
+    },
+    {
+      "Sid": "ManageZsRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:DeleteRole", "iam:UpdateRole", "iam:UpdateAssumeRolePolicy", "iam:PutRolePolicy", "iam:DeleteRolePolicy",
+        "iam:AttachRolePolicy", "iam:DetachRolePolicy", "iam:TagRole", "iam:UntagRole"
+      ],
+      "Resource": ["arn:aws:iam::${ACCOUNT_ID}:role/zs-*", "arn:aws:iam::${ACCOUNT_ID}:role/ZS-*"]
+    },
+    {
+      "Sid": "ManageZsPolicies",
+      "Effect": "Allow",
+      "Action": ["iam:CreatePolicy", "iam:CreatePolicyVersion", "iam:DeletePolicy", "iam:DeletePolicyVersion", "iam:SetDefaultPolicyVersion", "iam:TagPolicy"],
+      "Resource": "arn:aws:iam::${ACCOUNT_ID}:policy/ZS-*"
+    },
+    {
+      "Sid": "PassZsRolesToProjectServices",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": ["arn:aws:iam::${ACCOUNT_ID}:role/zs-*", "arn:aws:iam::${ACCOUNT_ID}:role/ZS-*"],
+      "Condition": { "StringEquals": { "iam:PassedToService": ["lambda.amazonaws.com", "bedrock.amazonaws.com", "bedrock-agentcore.amazonaws.com", "apigateway.amazonaws.com"] } }
+    },
+    {
+      "Sid": "AssumeZsRolesForTesting",
+      "Effect": "Allow",
+      "Action": ["sts:AssumeRole", "sts:TagSession", "sts:SetSourceIdentity"],
+      "Resource": "arn:aws:iam::${ACCOUNT_ID}:role/ZS-*"
+    },
+    {
+      "Sid": "ServiceLinkedRoles",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "*",
+      "Condition": { "StringLike": { "iam:AWSServiceName": ["bedrock.amazonaws.com", "*.bedrock.amazonaws.com", "bedrock-agentcore.amazonaws.com", "*.bedrock-agentcore.amazonaws.com", "ops.apigateway.amazonaws.com", "lambda.amazonaws.com"] } }
+    }
+  ]
+}

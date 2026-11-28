@@ -1,0 +1,15 @@
+{
+  "label": "final",
+  "designs": "A,B,C",
+  "runs": 5,
+  "model": "us.amazon.nova-2-lite-v1:0",
+  "started": "2026-11-28T09:17:18+00:00",
+  "only": "",
+  "parallel": true,
+  "finished": "2026-11-28T09:36:04+00:00",
+  "child_exit_codes": [
+    0,
+    0,
+    0
+  ]
+}

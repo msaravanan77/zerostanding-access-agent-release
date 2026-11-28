@@ -1,0 +1,5 @@
+boto3>=1.44
+requests>=2.31
+pytest>=8
+pyjwt[crypto]>=2.8
+ruff>=0.6

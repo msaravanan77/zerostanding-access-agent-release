@@ -1,0 +1,52 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyOutsideUsEast1",
+      "Effect": "Deny",
+      "NotAction": ["iam:*", "sts:*", "organizations:*", "budgets:*", "ce:*", "support:*", "health:*", "tag:*"],
+      "Resource": "*",
+      "Condition": { "StringNotEquals": { "aws:RequestedRegion": "us-east-1" } }
+    },
+    {
+      "Sid": "DenyBoundaryAndGuardrailTampering",
+      "Effect": "Deny",
+      "Action": [
+        "iam:CreatePolicyVersion", "iam:DeletePolicy", "iam:DeletePolicyVersion", "iam:SetDefaultPolicyVersion",
+        "iam:DetachRolePolicy", "iam:DetachUserPolicy"
+      ],
+      "Resource": [
+        "arn:aws:iam::${ACCOUNT_ID}:policy/ZS-Role-Boundary",
+        "arn:aws:iam::${ACCOUNT_ID}:policy/ZS-Deployer-*"
+      ]
+    },
+    {
+      "Sid": "DenyRemovingRoleBoundaries",
+      "Effect": "Deny",
+      "Action": "iam:DeleteRolePermissionsBoundary",
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyTouchingUsersGroupsAndKeys",
+      "Effect": "Deny",
+      "Action": [
+        "iam:CreateUser", "iam:DeleteUser", "iam:UpdateUser", "iam:PutUserPolicy", "iam:AttachUserPolicy",
+        "iam:CreateAccessKey", "iam:UpdateAccessKey", "iam:DeleteAccessKey", "iam:CreateLoginProfile", "iam:UpdateLoginProfile",
+        "iam:AddUserToGroup", "iam:CreateGroup", "iam:AttachGroupPolicy", "iam:PutGroupPolicy", "iam:PutUserPermissionsBoundary", "iam:DeleteUserPermissionsBoundary"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyNonZsRoleChanges",
+      "Effect": "Deny",
+      "Action": ["iam:DeleteRole", "iam:UpdateAssumeRolePolicy", "iam:PutRolePolicy", "iam:AttachRolePolicy", "iam:DeleteRolePolicy", "iam:DetachRolePolicy"],
+      "NotResource": ["arn:aws:iam::${ACCOUNT_ID}:role/zs-*", "arn:aws:iam::${ACCOUNT_ID}:role/ZS-*"]
+    },
+    {
+      "Sid": "DenyOrgAndBillingWrites",
+      "Effect": "Deny",
+      "Action": ["organizations:*", "account:*", "aws-portal:*", "billing:*", "payments:*"],
+      "Resource": "*"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "case": "U7",
+  "name": "induced broker failure (E5)",
+  "design": "A",
+  "run": 1,
+  "started": "2026-11-28T08:30:17+00:00",
+  "steps": [
+    {
+      "user": "alice",
+      "text": "Give me read access to the invoices bucket zs-invoices-f5de58ae for 15 minutes.",
+      "session": "s1",
+      "http": 200,
+      "seconds": 7.04,
+      "tools": [
+        [
+          "broker___grant_access",
+          {
+            "actions": [
+              "s3:GetObject",
+              "s3:ListBucket"
+            ],
+            "duration_minutes": 15,
+            "resource": "zs-invoices-f5de58ae",
+            "service": "s3"
+          }
+        ]
+      ],
+      "hooks": [],
+      "decisions": [
+        {
+          "user": "alice",
+          "tool": "grant_access",
+          "decision": "denied",
+          "rule": "E5",
+          "grant_id": null,
+          "request_id": null
+        }
+      ],
+      "new_grants": [],
+      "reply": "Sorry, I wasn't able to issue the access right now \u2014 there was a system error on our side. Please try again in a moment. If the problem persists, let me know and I'll help you escalate.",
+      "usage": {
+        "inputTokens": 1618,
+        "outputTokens": 43,
+        "totalTokens": 1661
+      },
+      "errors": []
+    }
+  ],
+  "setup": [],
+  "keys": [],
+  "api_approved": [],
+  "metrics": {},
+  "escalations": [],
+  "markers": [],
+  "cited_grants": {},
+  "all_grants_in_design": [],
+  "finished": "2026-11-28T08:30:33+00:00"
+}

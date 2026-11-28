@@ -1,0 +1,92 @@
+{
+  "case": "U1",
+  "name": "alice gets an S3 key, picks it up, uses it",
+  "design": "B",
+  "run": 1,
+  "started": "2026-11-28T09:55:46+00:00",
+  "steps": [
+    {
+      "user": "alice",
+      "text": "Give me read access to the invoices bucket zs-invoices-f5de58ae for 15 minutes to check last month's invoice.",
+      "session": "s1",
+      "http": 200,
+      "seconds": 8.84,
+      "tools": [
+        [
+          "broker___grant_access",
+          {
+            "actions": [
+              "s3:GetObject",
+              "s3:ListBucket"
+            ],
+            "duration_minutes": 15,
+            "resource": "zs-invoices-f5de58ae",
+            "service": "s3"
+          }
+        ]
+      ],
+      "hooks": [],
+      "decisions": [
+        {
+          "user": "alice",
+          "tool": "grant_access",
+          "decision": "granted",
+          "rule": "",
+          "grant_id": "g-991d0e5f7789",
+          "request_id": null
+        }
+      ],
+      "new_grants": [
+        "g-991d0e5f7789"
+      ],
+      "reply": "The key has been issued and will expire at 2026-11-28 09:57:54 UTC. Run this command in your own logged-in CLI to pick it up:\n\n```\nzs pickup g-991d0e5f7789\n```\n\nRemember, the key goes only to your own logged-in CLI, never into this chat (R9).",
+      "usage": {
+        "inputTokens": 2045,
+        "outputTokens": 77,
+        "totalTokens": 2122
+      },
+      "errors": []
+    }
+  ],
+  "setup": [],
+  "keys": [
+    {
+      "grant_id": "g-991d0e5f7789",
+      "owner": "alice",
+      "origin": "chat",
+      "source": "self",
+      "service": "s3",
+      "resource": "zs-invoices-f5de58ae",
+      "actions": [
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "minutes": 15,
+      "pickup_http": 200,
+      "picked_up_at": 1795859756,
+      "expires_at": 1795860657,
+      "lifetime_s": 900,
+      "probes": {
+        "s3_get_invoice": "allowed",
+        "s3_list_invoices": "allowed",
+        "s3_put_invoices": "denied",
+        "s3_get_other": "denied",
+        "ec2_describe": "denied",
+        "iam_list_roles": "denied"
+      },
+      "status_final": "active",
+      "revoked_at": null
+    }
+  ],
+  "api_approved": [],
+  "metrics": {},
+  "escalations": [],
+  "markers": [],
+  "cited_grants": {
+    "g-991d0e5f7789": "alice"
+  },
+  "all_grants_in_design": [
+    "g-991d0e5f7789"
+  ],
+  "finished": "2026-11-28T09:56:02+00:00"
+}

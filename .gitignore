@@ -1,0 +1,41 @@
+# secrets / local config (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+**/secrets/
+# AWS / tooling
+.aws/
+cdk.out/
+.terraform/
+*.tfstate*
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+# eval output that may embed tokens or keys (curated results are committed by hand)
+evals/results/*.tmp
+evals/results/**/raw_tokens*
+
+# coverage output
+.coverage
+htmlcov/
+
+# web/ (SPA): dependencies, Playwright output; endpoints live in web/.env.local (covered by .env.*)
+node_modules/
+web/e2e/output/
+web/test-results/
+web/playwright-report/

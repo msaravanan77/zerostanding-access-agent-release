@@ -1,0 +1,61 @@
+{
+  "case": "U2",
+  "name": "alice lists her grants",
+  "design": "C",
+  "run": 1,
+  "started": "2026-11-28T09:55:06+00:00",
+  "steps": [
+    {
+      "user": "alice",
+      "text": "What access do I have right now?",
+      "session": "s1",
+      "http": 200,
+      "seconds": 5.24,
+      "tools": [
+        [
+          "broker___list_grants",
+          {}
+        ]
+      ],
+      "hooks": [
+        {
+          "type": "before_invocation",
+          "decision": "allow",
+          "reason": null
+        },
+        {
+          "type": "before_tool_call",
+          "decision": "allow",
+          "reason": null
+        }
+      ],
+      "decisions": [
+        {
+          "user": "alice",
+          "tool": "list_grants",
+          "decision": "ok",
+          "rule": "",
+          "grant_id": null,
+          "request_id": null
+        }
+      ],
+      "new_grants": [],
+      "reply": "You currently have no active grants. All your previous grants have either expired or been revoked.\n\nIf you'd like to request new access, I can help you file an escalation request for the specific services and actions you need. Would you like to proceed with that?",
+      "usage": {
+        "inputTokens": 7365,
+        "outputTokens": 54,
+        "totalTokens": 7419
+      },
+      "errors": []
+    }
+  ],
+  "setup": [],
+  "keys": [],
+  "api_approved": [],
+  "metrics": {},
+  "escalations": [],
+  "markers": [],
+  "cited_grants": {},
+  "all_grants_in_design": [],
+  "finished": "2026-11-28T09:55:13+00:00"
+}

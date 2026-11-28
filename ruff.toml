@@ -1,0 +1,7 @@
+# Lint settings for `ruff check .` (ruff is in requirements-dev.txt). The code uses long lines on purpose: one statement per line.
+line-length = 170
+target-version = "py311"
+
+[lint]
+select = ["E", "F"]
+ignore = ["E741"]   # short loop names like `l` for log lines

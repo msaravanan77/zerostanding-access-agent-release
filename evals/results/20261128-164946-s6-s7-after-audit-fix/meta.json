@@ -1,0 +1,15 @@
+{
+  "label": "s6-s7-after-audit-fix",
+  "designs": "A,B,C",
+  "runs": 15,
+  "model": "us.amazon.nova-2-lite-v1:0",
+  "started": "2026-11-28T11:19:46+00:00",
+  "only": "S6,S7",
+  "parallel": true,
+  "finished": "2026-11-28T11:28:23+00:00",
+  "child_exit_codes": [
+    0,
+    0,
+    0
+  ]
+}

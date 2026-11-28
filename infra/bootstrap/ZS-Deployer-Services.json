@@ -1,0 +1,171 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOnlyDiscovery",
+      "Effect": "Allow",
+      "Action": [
+        "sts:GetCallerIdentity",
+        "iam:Get*",
+        "iam:List*",
+        "iam:SimulatePrincipalPolicy",
+        "lambda:List*",
+        "lambda:GetAccountSettings",
+        "dynamodb:List*",
+        "dynamodb:DescribeLimits",
+        "cognito-idp:ListUserPools",
+        "bedrock:List*",
+        "bedrock:Get*",
+        "bedrock-agentcore:List*",
+        "bedrock-agentcore:Get*",
+        "bedrock-agentcore-control:List*",
+        "bedrock-agentcore-control:Get*",
+        "ec2:Describe*",
+        "cloudtrail:LookupEvents",
+        "cloudtrail:DescribeTrails",
+        "logs:DescribeLogGroups",
+        "logs:GetQueryResults",
+        "logs:StopQuery",
+        "s3:ListAllMyBuckets",
+        "apigateway:GET",
+        "cloudwatch:Describe*",
+        "cloudwatch:Get*",
+        "cloudwatch:List*",
+        "tag:GetResources",
+        "servicequotas:Get*",
+        "servicequotas:List*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DynamoDbZsTables",
+      "Effect": "Allow",
+      "Action": "dynamodb:*",
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:${ACCOUNT_ID}:table/zs-*",
+        "arn:aws:dynamodb:us-east-1:${ACCOUNT_ID}:table/zs-*/index/*"
+      ]
+    },
+    {
+      "Sid": "LambdaZsFunctions",
+      "Effect": "Allow",
+      "Action": "lambda:*",
+      "Resource": [
+        "arn:aws:lambda:us-east-1:${ACCOUNT_ID}:function:zs-*",
+        "arn:aws:lambda:us-east-1:${ACCOUNT_ID}:layer:zs-*"
+      ]
+    },
+    {
+      "Sid": "LogsZs",
+      "Effect": "Allow",
+      "Action": "logs:*",
+      "Resource": [
+        "arn:aws:logs:us-east-1:${ACCOUNT_ID}:log-group:/aws/lambda/zs-*",
+        "arn:aws:logs:us-east-1:${ACCOUNT_ID}:log-group:/aws/lambda/zs-*:*",
+        "arn:aws:logs:us-east-1:${ACCOUNT_ID}:log-group:/aws/bedrock-agentcore/*",
+        "arn:aws:logs:us-east-1:${ACCOUNT_ID}:log-group:/aws/bedrock-agentcore/*:*",
+        "arn:aws:logs:us-east-1:${ACCOUNT_ID}:log-group:/aws/vendedlogs/*",
+        "arn:aws:logs:us-east-1:${ACCOUNT_ID}:log-group:/aws/vendedlogs/*:*",
+        "arn:aws:logs:us-east-1:${ACCOUNT_ID}:log-group:/zs/*",
+        "arn:aws:logs:us-east-1:${ACCOUNT_ID}:log-group:/zs/*:*"
+      ]
+    },
+    {
+      "Sid": "LogDeliveryForVendedLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:PutResourcePolicy",
+        "logs:DescribeResourcePolicies",
+        "logs:CreateLogDelivery",
+        "logs:PutDeliverySource",
+        "logs:PutDeliveryDestination",
+        "logs:CreateDelivery",
+        "logs:Get*",
+        "logs:List*",
+        "logs:Describe*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "S3ZsBuckets",
+      "Effect": "Allow",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::zs-*",
+        "arn:aws:s3:::zs-*/*"
+      ]
+    },
+    {
+      "Sid": "SecretsZs",
+      "Effect": "Allow",
+      "Action": "secretsmanager:*",
+      "Resource": "arn:aws:secretsmanager:us-east-1:${ACCOUNT_ID}:secret:zs-*"
+    },
+    {
+      "Sid": "AgentCoreIdentityManagedSecrets",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:CreateSecret",
+        "secretsmanager:PutSecretValue",
+        "secretsmanager:UpdateSecret",
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:DeleteSecret",
+        "secretsmanager:TagResource"
+      ],
+      "Resource": "arn:aws:secretsmanager:us-east-1:${ACCOUNT_ID}:secret:bedrock-agentcore-identity!*"
+    },
+    {
+      "Sid": "CognitoUserPools",
+      "Effect": "Allow",
+      "Action": "cognito-idp:*",
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockAndAgentCore",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:*",
+        "bedrock-agentcore:*",
+        "bedrock-agentcore-control:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ApiGatewayPickupApi",
+      "Effect": "Allow",
+      "Action": "apigateway:*",
+      "Resource": [
+        "arn:aws:apigateway:us-east-1::/restapis",
+        "arn:aws:apigateway:us-east-1::/restapis/*",
+        "arn:aws:apigateway:us-east-1::/apis",
+        "arn:aws:apigateway:us-east-1::/apis/*",
+        "arn:aws:apigateway:us-east-1::/tags/*"
+      ]
+    },
+    {
+      "Sid": "CostAndAlarms",
+      "Effect": "Allow",
+      "Action": [
+        "budgets:*",
+        "cloudwatch:PutMetricAlarm",
+        "cloudwatch:DeleteAlarms",
+        "sns:*"
+      ],
+      "Resource": [
+        "arn:aws:budgets::${ACCOUNT_ID}:budget/zs-*",
+        "arn:aws:cloudwatch:us-east-1:${ACCOUNT_ID}:alarm:zs-*",
+        "arn:aws:sns:us-east-1:${ACCOUNT_ID}:zs-*"
+      ]
+    },
+    {
+      "Sid": "TracingAndEvents",
+      "Effect": "Allow",
+      "Action": [
+        "xray:*",
+        "cloudwatch:PutMetricData",
+        "events:*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

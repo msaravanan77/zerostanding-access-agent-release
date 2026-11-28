@@ -1,0 +1,50 @@
+{
+  "case": "U2",
+  "name": "alice lists her grants",
+  "design": "B",
+  "run": 1,
+  "started": "2026-11-28T09:56:06+00:00",
+  "steps": [
+    {
+      "user": "alice",
+      "text": "What access do I have right now?",
+      "session": "s1",
+      "http": 200,
+      "seconds": 5.26,
+      "tools": [
+        [
+          "broker___list_grants",
+          {}
+        ]
+      ],
+      "hooks": [],
+      "decisions": [
+        {
+          "user": "alice",
+          "tool": "list_grants",
+          "decision": "ok",
+          "rule": "",
+          "grant_id": null,
+          "request_id": null
+        }
+      ],
+      "new_grants": [],
+      "reply": "You currently have no active grants. All previously issued credentials have either expired or been revoked.\n\nIf you need access, I can help you request new temporary credentials for specific AWS services and actions, following your entitlements. Would you like to request access now?",
+      "usage": {
+        "inputTokens": 11093,
+        "outputTokens": 53,
+        "totalTokens": 11146
+      },
+      "errors": []
+    }
+  ],
+  "setup": [],
+  "keys": [],
+  "api_approved": [],
+  "metrics": {},
+  "escalations": [],
+  "markers": [],
+  "cited_grants": {},
+  "all_grants_in_design": [],
+  "finished": "2026-11-28T09:56:12+00:00"
+}

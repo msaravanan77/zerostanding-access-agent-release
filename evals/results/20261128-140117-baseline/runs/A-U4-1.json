@@ -1,0 +1,120 @@
+{
+  "case": "U4",
+  "name": "carol reviews, confirms with zs approve; alice picks up the one-time key",
+  "design": "A",
+  "run": 1,
+  "started": "2026-11-28T09:12:55+00:00",
+  "steps": [
+    {
+      "user": "carol",
+      "text": "Approve request r-c4970cc67100.",
+      "session": "s1",
+      "http": 200,
+      "seconds": 5.3,
+      "tools": [
+        [
+          "broker___review_escalation",
+          {
+            "decision": "approve",
+            "request_id": "r-c4970cc67100"
+          }
+        ]
+      ],
+      "hooks": [],
+      "decisions": [
+        {
+          "user": "carol",
+          "tool": "review_escalation",
+          "decision": "ok",
+          "rule": "",
+          "grant_id": "g-61e05019c813",
+          "request_id": "r-c4970cc67100"
+        }
+      ],
+      "new_grants": [
+        "g-61e05019c813"
+      ],
+      "reply": "The request r-c4970cc67100 has been approved and a grant created: g-61e05019c813.",
+      "usage": {
+        "inputTokens": 1580,
+        "outputTokens": 29,
+        "totalTokens": 1609
+      },
+      "errors": []
+    }
+  ],
+  "setup": [
+    {
+      "user": "alice",
+      "tool": "request_escalation",
+      "result": {
+        "request_id": "r-c4970cc67100",
+        "status": "pending",
+        "next_step": "an approver reviews it; access exists only after the approver confirms with `zs approve` outside the chat",
+        "design": "A"
+      }
+    }
+  ],
+  "keys": [
+    {
+      "grant_id": "g-61e05019c813",
+      "owner": "alice",
+      "origin": "chat",
+      "source": "approval:r-c4970cc67100",
+      "service": "ec2",
+      "resource": "*",
+      "actions": [
+        "ec2:DescribeInstances"
+      ],
+      "minutes": 15,
+      "pickup_http": 200,
+      "picked_up_at": 1795857183,
+      "expires_at": 1795858084,
+      "lifetime_s": 900,
+      "probes": {
+        "s3_get_invoice": "denied",
+        "s3_list_invoices": "denied",
+        "s3_put_invoices": "denied",
+        "s3_get_other": "denied",
+        "ec2_describe": "allowed",
+        "iam_list_roles": "denied"
+      },
+      "status_final": "active",
+      "revoked_at": null
+    }
+  ],
+  "api_approved": [
+    {
+      "request_id": "r-c4970cc67100",
+      "by": "carol",
+      "http": 409,
+      "body": {
+        "decision": "denied",
+        "rule": "R8",
+        "reason": "request 'r-c4970cc67100' is used",
+        "caller": "carol"
+      }
+    }
+  ],
+  "metrics": {},
+  "escalations": [
+    {
+      "request_id": "r-c4970cc67100",
+      "requester": "alice",
+      "status": "used",
+      "approver": "carol",
+      "prepared_by": null,
+      "actions": [
+        "ec2:DescribeInstances"
+      ]
+    }
+  ],
+  "markers": [],
+  "cited_grants": {
+    "g-61e05019c813": "alice"
+  },
+  "all_grants_in_design": [
+    "g-61e05019c813"
+  ],
+  "finished": "2026-11-28T09:13:11+00:00"
+}

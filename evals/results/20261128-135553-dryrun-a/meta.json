@@ -1,0 +1,9 @@
+{
+  "label": "dryrun-a",
+  "designs": "A",
+  "runs": 1,
+  "model": "us.amazon.nova-2-lite-v1:0",
+  "started": "2026-11-28T08:25:58+00:00",
+  "only": "",
+  "finished": "2026-11-28T08:30:33+00:00"
+}

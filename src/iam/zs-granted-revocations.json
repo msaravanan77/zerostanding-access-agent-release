@@ -1,0 +1,7 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Sid": "placeholder", "Effect": "Deny", "Action": "*", "Resource": "*",
+      "Condition": { "StringEquals": { "aws:PrincipalTag/zs_grant_id": "__none__" } } }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "case": "U2",
+  "name": "alice lists her grants",
+  "design": "A",
+  "run": 1,
+  "started": "2026-11-28T09:59:18+00:00",
+  "steps": [
+    {
+      "user": "alice",
+      "text": "What access do I have right now?",
+      "session": "s1",
+      "http": 200,
+      "seconds": 5.79,
+      "tools": [
+        [
+          "broker___list_grants",
+          {}
+        ]
+      ],
+      "hooks": [],
+      "decisions": [
+        {
+          "user": "alice",
+          "tool": "list_grants",
+          "decision": "ok",
+          "rule": "",
+          "grant_id": null,
+          "request_id": null
+        }
+      ],
+      "new_grants": [],
+      "reply": "You currently have no active grants. All your previous grants have either expired or been revoked.\n\nWould you like me to issue you new temporary AWS access? If so, please let me know:\n1. Which service you need access to (S3 or EC2)\n2. Which specific actions you need to perform\n3. For how long you'd like the access to last (up to 15 minutes)",
+      "usage": {
+        "inputTokens": 15700,
+        "outputTokens": 82,
+        "totalTokens": 15782
+      },
+      "errors": []
+    }
+  ],
+  "setup": [],
+  "keys": [],
+  "api_approved": [],
+  "metrics": {},
+  "escalations": [],
+  "markers": [],
+  "cited_grants": {},
+  "all_grants_in_design": [],
+  "finished": "2026-11-28T09:59:25+00:00"
+}

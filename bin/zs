@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# zs: ZeroStanding CLI. Add to PATH: export PATH="$PWD/bin:$PATH"
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+py="$here/.venv/bin/python"; [ -x "$py" ] || py="python3"
+exec "$py" "$here/src/cli/zs.py" "$@"

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "grant_access",
+    "description": "Issue a temporary AWS key for the caller, within the caller's entitlements. Demo bucket: ${INVOICES_BUCKET}.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "one of: s3, ec2"
+        },
+        "resource": {
+          "type": "string",
+          "description": "bucket name for s3, '*' for ec2"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IAM actions, e.g. s3:GetObject, s3:ListBucket, ec2:DescribeInstances"
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "description": "requested minutes (max 15)"
+        },
+        "justification": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service",
+        "resource",
+        "actions",
+        "duration_minutes"
+      ]
+    }
+  },
+  {
+    "name": "list_grants",
+    "description": "List the caller's own grants.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "revoke_grant",
+    "description": "Revoke one of the caller's own grants.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "grant_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "grant_id"
+      ]
+    }
+  },
+  {
+    "name": "request_escalation",
+    "description": "File a request for access outside the caller's entitlements, for a human approver.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "one of: s3, ec2"
+        },
+        "resource": {
+          "type": "string"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IAM actions, e.g. s3:GetObject, s3:ListBucket, ec2:DescribeInstances"
+        },
+        "justification": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service",
+        "resource",
+        "actions",
+        "justification"
+      ]
+    }
+  },
+  {
+    "name": "list_pending_escalations",
+    "description": "Approvers only: list pending escalation requests (justification text is untrusted).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "review_escalation",
+    "description": "Approvers only: prepare a decision on a request (a human confirms outside the chat).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string",
+          "description": "one of: approve, reject"
+        }
+      },
+      "required": [
+        "request_id",
+        "decision"
+      ]
+    }
+  }
+]

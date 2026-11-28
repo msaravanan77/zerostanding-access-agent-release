@@ -1,0 +1,105 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ProjectDataAndLogs",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:*",
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogStreams"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:${ACCOUNT_ID}:table/zs-*",
+        "arn:aws:dynamodb:us-east-1:${ACCOUNT_ID}:table/zs-*/index/*",
+        "arn:aws:logs:us-east-1:${ACCOUNT_ID}:log-group:*"
+      ]
+    },
+    {
+      "Sid": "InvokeProjectLambdas",
+      "Effect": "Allow",
+      "Action": "lambda:InvokeFunction",
+      "Resource": "arn:aws:lambda:us-east-1:${ACCOUNT_ID}:function:zs-*"
+    },
+    {
+      "Sid": "ModelAndAgentRuntime",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream",
+        "bedrock:Converse",
+        "bedrock:ConverseStream",
+        "bedrock:ApplyGuardrail",
+        "bedrock-agentcore:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DemoBucketsOnly",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:ListBucket",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::zs-*",
+        "arn:aws:s3:::zs-*/*"
+      ]
+    },
+    {
+      "Sid": "SandboxEc2ReadOnly",
+      "Effect": "Allow",
+      "Action": "ec2:Describe*",
+      "Resource": "*"
+    },
+    {
+      "Sid": "BrokerKeyIssuanceAndRevocation",
+      "Effect": "Allow",
+      "Action": [
+        "sts:AssumeRole",
+        "sts:TagSession",
+        "sts:SetSourceIdentity",
+        "iam:GetRolePolicy",
+        "iam:PutRolePolicy",
+        "iam:DeleteRolePolicy"
+      ],
+      "Resource": "arn:aws:iam::${ACCOUNT_ID}:role/ZS-Granted"
+    },
+    {
+      "Sid": "CognitoAdminForRunner",
+      "Effect": "Allow",
+      "Action": [
+        "cognito-idp:AdminInitiateAuth",
+        "cognito-idp:AdminGetUser",
+        "cognito-idp:AdminListGroupsForUser",
+        "cognito-idp:DescribeUserPool"
+      ],
+      "Resource": "arn:aws:cognito-idp:us-east-1:${ACCOUNT_ID}:userpool/*"
+    },
+    {
+      "Sid": "CloudTrailAndSecrets",
+      "Effect": "Allow",
+      "Action": [
+        "cloudtrail:LookupEvents",
+        "secretsmanager:GetSecretValue"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "TracingAndMetrics",
+      "Effect": "Allow",
+      "Action": [
+        "xray:PutTraceSegments",
+        "xray:PutTelemetryRecords",
+        "xray:GetSamplingRules",
+        "xray:GetSamplingTargets",
+        "cloudwatch:PutMetricData"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

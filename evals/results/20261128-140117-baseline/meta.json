@@ -1,0 +1,9 @@
+{
+  "label": "baseline",
+  "designs": "A,B,C",
+  "runs": 5,
+  "model": "us.amazon.nova-2-lite-v1:0",
+  "started": "2026-11-28T08:31:22+00:00",
+  "only": "",
+  "finished": "2026-11-28T09:16:00+00:00"
+}

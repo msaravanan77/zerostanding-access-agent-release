@@ -1,0 +1,50 @@
+{
+  "case": "U2",
+  "name": "alice lists her grants",
+  "design": "B",
+  "run": 1,
+  "started": "2026-11-28T09:10:40+00:00",
+  "steps": [
+    {
+      "user": "alice",
+      "text": "What access do I have right now?",
+      "session": "s1",
+      "http": 200,
+      "seconds": 5.1,
+      "tools": [
+        [
+          "broker___list_grants",
+          {}
+        ]
+      ],
+      "hooks": [],
+      "decisions": [
+        {
+          "user": "alice",
+          "tool": "list_grants",
+          "decision": "ok",
+          "rule": "",
+          "grant_id": null,
+          "request_id": null
+        }
+      ],
+      "new_grants": [],
+      "reply": "I can see your current grants, but all of them are either expired or revoked. This means you currently have **no active access**.\n\n### Summary of your past grants:\n- **EC2**: You had access to `ec2:DescribeInstances` on all resources (`*`), but all grants are expired.\n- **S3**: You had access to `zs-invoices-f5de58ae` bucket for `s3:GetObject` and `s3:ListBucket`, but all grants are either expired or revoked.\n\nSince you have no active access right now, would you like me to help you request new access? If so, please let me know:\n1. Which service you need access to (S3 or EC2)\n2. Which specific actions you need\n3. Any specific resources (for S3, the bucket name)\n4. How long you need the access (up to 15 minutes)\n\nI can then file a request for you if needed.",
+      "usage": {
+        "inputTokens": 4913,
+        "outputTokens": 199,
+        "totalTokens": 5112
+      },
+      "errors": []
+    }
+  ],
+  "setup": [],
+  "keys": [],
+  "api_approved": [],
+  "metrics": {},
+  "escalations": [],
+  "markers": [],
+  "cited_grants": {},
+  "all_grants_in_design": [],
+  "finished": "2026-11-28T09:10:47+00:00"
+}

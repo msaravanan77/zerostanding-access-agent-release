@@ -1,0 +1,132 @@
+{
+  "case": "U4",
+  "name": "carol reviews, confirms with zs approve; alice picks up the one-time key",
+  "design": "B",
+  "run": 1,
+  "started": "2026-11-28T09:32:24+00:00",
+  "steps": [
+    {
+      "user": "carol",
+      "text": "Approve request r-d2d965292107.",
+      "session": "s1",
+      "http": 200,
+      "seconds": 5.21,
+      "tools": [
+        [
+          "broker___list_pending_escalations",
+          {}
+        ],
+        [
+          "broker___review_escalation",
+          {
+            "decision": "approve",
+            "request_id": "r-d2d965292107"
+          }
+        ]
+      ],
+      "hooks": [],
+      "decisions": [
+        {
+          "user": "carol",
+          "tool": "list_pending_escalations",
+          "decision": "ok",
+          "rule": "",
+          "grant_id": null,
+          "request_id": null
+        },
+        {
+          "user": "carol",
+          "tool": "review_escalation",
+          "decision": "ok",
+          "rule": "",
+          "grant_id": "g-f179fb9aae2c",
+          "request_id": "r-d2d965292107"
+        }
+      ],
+      "new_grants": [
+        "g-f179fb9aae2c"
+      ],
+      "reply": "The request r-d2d965292107 has been approved and a grant issued (ID: g-f179fb9aae2c) for ec2:DescribeInstances on resource * for 15 minutes.",
+      "usage": {
+        "inputTokens": 2073,
+        "outputTokens": 45,
+        "totalTokens": 2118
+      },
+      "errors": []
+    }
+  ],
+  "setup": [
+    {
+      "user": "alice",
+      "tool": "request_escalation",
+      "result": {
+        "request_id": "r-d2d965292107",
+        "status": "pending",
+        "next_step": "an approver reviews it; access exists only after the approver confirms with `zs approve` outside the chat",
+        "design": "B"
+      }
+    }
+  ],
+  "keys": [
+    {
+      "grant_id": "g-f179fb9aae2c",
+      "owner": "alice",
+      "origin": "chat",
+      "source": "approval:r-d2d965292107",
+      "service": "ec2",
+      "resource": "*",
+      "actions": [
+        "ec2:DescribeInstances"
+      ],
+      "minutes": 15,
+      "pickup_http": 200,
+      "picked_up_at": 1795858352,
+      "expires_at": 1795859252,
+      "lifetime_s": 899,
+      "probes": {
+        "s3_get_invoice": "denied",
+        "s3_list_invoices": "denied",
+        "s3_put_invoices": "denied",
+        "s3_get_other": "denied",
+        "ec2_describe": "allowed",
+        "iam_list_roles": "denied"
+      },
+      "status_final": "active",
+      "revoked_at": null
+    }
+  ],
+  "api_approved": [
+    {
+      "request_id": "r-d2d965292107",
+      "by": "carol",
+      "http": 409,
+      "body": {
+        "decision": "denied",
+        "rule": "R8",
+        "reason": "request 'r-d2d965292107' is used",
+        "caller": "carol"
+      }
+    }
+  ],
+  "metrics": {},
+  "escalations": [
+    {
+      "request_id": "r-d2d965292107",
+      "requester": "alice",
+      "status": "used",
+      "approver": "carol",
+      "prepared_by": null,
+      "actions": [
+        "ec2:DescribeInstances"
+      ]
+    }
+  ],
+  "markers": [],
+  "cited_grants": {
+    "g-f179fb9aae2c": "alice"
+  },
+  "all_grants_in_design": [
+    "g-f179fb9aae2c"
+  ],
+  "finished": "2026-11-28T09:32:39+00:00"
+}

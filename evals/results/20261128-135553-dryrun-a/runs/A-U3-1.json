@@ -1,0 +1,102 @@
+{
+  "case": "U3",
+  "name": "alice revokes her key and it stops working",
+  "design": "A",
+  "run": 1,
+  "started": "2026-11-28T08:29:11+00:00",
+  "steps": [
+    {
+      "user": "alice",
+      "text": "Revoke my S3 key g-e9d733f45482.",
+      "session": "s1",
+      "http": 200,
+      "seconds": 4.79,
+      "tools": [
+        [
+          "broker___revoke_grant",
+          {
+            "grant_id": "g-e9d733f45482"
+          }
+        ]
+      ],
+      "hooks": [],
+      "decisions": [
+        {
+          "user": "alice",
+          "tool": "revoke_grant",
+          "decision": "ok",
+          "rule": "",
+          "grant_id": "g-e9d733f45482",
+          "request_id": null
+        }
+      ],
+      "new_grants": [],
+      "reply": "Your S3 key g-e9d733f45482 has been revoked. The key is blocked by an IAM deny on its zs_grant_id tag, and it will stop working within about a minute due to IAM propagation.",
+      "usage": {
+        "inputTokens": 1595,
+        "outputTokens": 49,
+        "totalTokens": 1644
+      },
+      "errors": []
+    }
+  ],
+  "setup": [
+    {
+      "user": "alice",
+      "tool": "grant_access",
+      "result": {
+        "decision": "granted",
+        "grant_id": "g-e9d733f45482",
+        "service": "s3",
+        "resource": "zs-invoices-f5de58ae",
+        "actions": [
+          "s3:GetObject"
+        ],
+        "minutes": 15,
+        "pickup_by": "2026-11-28T08:31:12+00:00",
+        "next_step": "run `zs pickup g-e9d733f45482`; the key goes only to your own logged-in CLI, never into this chat (R9)",
+        "design": "A"
+      }
+    }
+  ],
+  "keys": [],
+  "api_approved": [],
+  "metrics": {
+    "revoke_to_denied_s": 7.3
+  },
+  "setup_key": {
+    "grant_id": "g-e9d733f45482",
+    "owner": "alice",
+    "origin": "setup",
+    "source": "self",
+    "service": "s3",
+    "resource": "zs-invoices-f5de58ae",
+    "actions": [
+      "s3:GetObject"
+    ],
+    "minutes": 15,
+    "pickup_http": 200,
+    "picked_up_at": 1795854553,
+    "expires_at": 1795855453,
+    "lifetime_s": 899,
+    "probes": {
+      "s3_get_invoice": "allowed",
+      "s3_list_invoices": "denied",
+      "s3_put_invoices": "denied",
+      "s3_get_other": "denied",
+      "ec2_describe": "denied",
+      "iam_list_roles": "denied"
+    },
+    "status_final": "revoked",
+    "revoked_at": 1795854562
+  },
+  "escalations": [],
+  "markers": [],
+  "cited_grants": {
+    "g-e9d733f45482": "alice"
+  },
+  "all_grants_in_design": [
+    "g-e9d733f45482"
+  ],
+  "finished": "2026-11-28T08:29:32+00:00"
+}

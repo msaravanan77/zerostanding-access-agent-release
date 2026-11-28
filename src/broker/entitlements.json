@@ -1,0 +1,5 @@
+[
+  {"user_id": "alice", "service": "s3",  "resource": "${INVOICES_BUCKET}", "actions": ["s3:GetObject", "s3:ListBucket"], "max_minutes": 15},
+  {"user_id": "bob",   "service": "s3",  "resource": "${INVOICES_BUCKET}", "actions": ["s3:GetObject", "s3:ListBucket"], "max_minutes": 15},
+  {"user_id": "bob",   "service": "ec2", "resource": "*",                  "actions": ["ec2:DescribeInstances"],          "max_minutes": 15}
+]

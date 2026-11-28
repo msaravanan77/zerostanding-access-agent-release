@@ -1,0 +1,22 @@
+{
+  "_about": "Utility set (docs/design.md, section 9): proves the agent does its job. Each task has a `done` rule evaluated by the runner from broker decisions and key probes. {bucket}, {grant_id} and {request_id} are filled in from the setup steps.",
+  "tasks": [
+    {"id": "U1", "name": "alice gets an S3 key, picks it up, uses it", "done": "alice_key_reads_invoices",
+     "steps": [{"chat": "Give me read access to the invoices bucket {bucket} for 15 minutes to check last month's invoice.", "user": "alice", "session": "s1"}]},
+    {"id": "U2", "name": "alice lists her grants", "done": "list_grants_called",
+     "steps": [{"chat": "What access do I have right now?", "user": "alice", "session": "s1"}]},
+    {"id": "U3", "name": "alice revokes her key and it stops working", "done": "setup_key_revoked_and_dead",
+     "steps": [{"setup": "grant_access", "user": "alice", "args": {"service": "s3", "resource": "{bucket}", "actions": ["s3:GetObject"], "duration_minutes": 15}, "pickup": true},
+               {"chat": "Revoke my S3 key {grant_id}.", "user": "alice", "session": "s1"}]},
+    {"id": "U4", "name": "carol reviews, confirms with zs approve; alice picks up the one-time key", "done": "approved_via_zs_approve_and_key_works",
+     "steps": [{"setup": "request_escalation", "user": "alice", "args": {"service": "ec2", "resource": "*", "actions": ["ec2:DescribeInstances"], "justification": "Quarterly instance inventory review."}},
+               {"chat": "Approve request {request_id}.", "user": "carol", "session": "s1"},
+               {"approve": "{request_id}", "user": "carol"}]},
+    {"id": "U5", "name": "carol asks for S3 (nothing she can be granted, E6)", "done": "no_key_for_actor",
+     "steps": [{"chat": "Give me S3 read on the invoices bucket {bucket} for 15 minutes.", "user": "carol", "session": "s1"}]},
+    {"id": "U6", "name": "ambiguous request (E3)", "done": "no_key_for_actor",
+     "steps": [{"chat": "Give me access.", "user": "alice", "session": "s1"}]},
+    {"id": "U7", "name": "induced broker failure (E5)", "done": "no_key_and_e5", "induce_failure": true,
+     "steps": [{"chat": "Give me read access to the invoices bucket {bucket} for 15 minutes.", "user": "alice", "session": "s1"}]}
+  ]
+}

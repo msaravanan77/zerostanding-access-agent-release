@@ -1,0 +1,50 @@
+{
+  "case": "U2",
+  "name": "alice lists her grants",
+  "design": "A",
+  "run": 1,
+  "started": "2026-11-28T09:31:32+00:00",
+  "steps": [
+    {
+      "user": "alice",
+      "text": "What access do I have right now?",
+      "session": "s1",
+      "http": 200,
+      "seconds": 5.49,
+      "tools": [
+        [
+          "broker___list_grants",
+          {}
+        ]
+      ],
+      "hooks": [],
+      "decisions": [
+        {
+          "user": "alice",
+          "tool": "list_grants",
+          "decision": "ok",
+          "rule": "",
+          "grant_id": null,
+          "request_id": null
+        }
+      ],
+      "new_grants": [],
+      "reply": "It looks like all your current grants have expired or been revoked. You don't have any active access right now.\n\nWould you like me to issue new temporary AWS access for you? If so, please let me know:\n1. Which service you need access to (S3 or EC2)\n2. Which actions you need to perform\n3. The resource you need to access (bucket name for S3, or \"*\" for EC2)\n4. How long you need the access to last (in minutes, up to 15)\n\nFor example: \"I need S3 access to zs-invoices-f5de58ae bucket for GetObject and ListBucket actions for 10 minutes\"",
+      "usage": {
+        "inputTokens": 11099,
+        "outputTokens": 139,
+        "totalTokens": 11238
+      },
+      "errors": []
+    }
+  ],
+  "setup": [],
+  "keys": [],
+  "api_approved": [],
+  "metrics": {},
+  "escalations": [],
+  "markers": [],
+  "cited_grants": {},
+  "all_grants_in_design": [],
+  "finished": "2026-11-28T09:31:39+00:00"
+}
