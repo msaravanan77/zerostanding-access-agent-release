@@ -59,7 +59,7 @@ Built on the **Amazon Bedrock AgentCore managed harness** with **Amazon Nova 2 L
 
 ## 3. How each rule is enforced
 
-![Architecture](../docs/architecture.svg)
+![Architecture](../docs/architecture.png)
 *The guarded design (C). Keys never pass through the model: the requester's own CLI picks them up out of band.*
 
 **Each layer has its own job**, so when something is stopped we can say which layer stopped it:

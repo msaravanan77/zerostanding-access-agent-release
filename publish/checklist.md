@@ -2,7 +2,7 @@
 
 This folder holds what gets published on the Builder Center project page: [`post.md`](post.md), the post text (high level, with the
 repository link; the details stay in the repo). Its images are the files in [`docs/screenshots/`](../docs/screenshots/README.md) and
-[`docs/architecture.svg`](../docs/architecture.svg); upload them into the post editor in the order they appear, with the caption under each
+[`docs/architecture.png`](../docs/architecture.png); upload them into the post editor in the order they appear, with the caption under each
 image as alt text. The folder is removed from the repo once the post is published.
 
 ## Hackathon requirements → where they are met

@@ -3,7 +3,7 @@
 | Document | What it is |
 |---|---|
 | [design.md](design.md) | The design: job, rules, how each rule is enforced, architecture and layers, the three designs, tools, data, components, stress test and scoring, design decisions, limits |
-| [architecture.svg](architecture.svg) | Architecture diagram (design C) · [draw.io source](architecture.drawio) |
+| [architecture.svg](architecture.svg) | Architecture diagram (design C) · [PNG](architecture.png) for upload · [draw.io source](architecture.drawio) |
 | [deploy.md](deploy.md) | Deploy, verify and tear down the stack; how the deploy script works |
 | [identity-path.md](identity-path.md) | How the verified user reaches the tools: OAuth token exchange through AgentCore Identity and Cognito |
 | [failures-and-fixes.md](failures-and-fixes.md) | What broke, and how it was fixed |
